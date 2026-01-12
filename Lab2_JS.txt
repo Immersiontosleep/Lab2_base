@@ -1,1 +1,268 @@
-https://www.codewars.com/users/Imersiontosleep/completed_solutions
+Задание 1
+__________
+
+function hasTwoCubeSums(n) {
+    const pairs = [];
+    const maxA = Math.floor(Math.cbrt(n)) + 1;
+    
+    for (let a = 1; a <= maxA; a++) {
+        const a3 = a * a * a;
+        if (a3 >= n) break;
+        
+        const remainder = n - a3;
+        const b = Math.round(Math.cbrt(remainder));
+        const b3 = b * b * b;
+        
+        if (b > a && b3 === remainder) {
+            pairs.push([a, b]);
+        }
+    }
+    
+    if (pairs.length < 2) return false;
+    
+    for (let i = 0; i < pairs.length; i++) {
+        for (let j = i + 1; j < pairs.length; j++) {
+            const [a1, b1] = pairs[i];
+            const [a2, b2] = pairs[j];
+            
+            const numbers = new Set([a1, b1, a2, b2]);
+            if (numbers.size === 4) {
+                return true;
+            }
+        }
+    }
+    
+    return false;
+}
+
+
+
+
+_________
+
+
+
+Задание 2 
+____________
+
+
+
+function ipv4Parser(ip, subnet) {
+    const ipParts = ip.split('.').map(Number);
+    const subnetParts = subnet.split('.').map(Number);
+    
+    const network = [];
+    const host = [];
+    
+    for (let i = 0; i < 4; i++) {
+        network.push(ipParts[i] & subnetParts[i]);
+        host.push(ipParts[i] & (~subnetParts[i] & 255));
+    }
+    
+    return [network.join('.'), host.join('.')];
+}
+
+
+_________________
+
+Задание 3
+
+___________________
+
+
+function whatCentury(year) {
+    const century = Math.ceil(parseInt(year) / 100);
+    
+    if (century % 100 >= 11 && century % 100 <= 13) {
+        return century + "th";
+    }
+    
+    const lastDigit = century % 10;
+    switch (lastDigit) {
+        case 1: return century + "st";
+        case 2: return century + "nd";
+        case 3: return century + "rd";
+        default: return century + "th";
+    }
+}
+
+
+
+_______________________
+
+
+
+
+
+Задание 4
+
+
+
+________________
+
+
+var findMissing = function(list) {
+    const n = list.length;
+    const step = (list[n - 1] - list[0]) / n;
+    
+    for (let i = 0; i < n - 1; i++) {
+        if (list[i + 1] - list[i] !== step) {
+            return list[i] + step;
+        }
+    }
+    
+    return 0;
+};
+
+
+_________________
+
+
+
+Задание 5
+
+
+
+
+______________________
+
+
+
+function primeFactors(n) {
+    let result = '';
+    let divisor = 2;
+    
+    while (n > 1) {
+        let count = 0;
+        while (n % divisor === 0) {
+            count++;
+            n /= divisor;
+        }
+        
+        if (count > 0) {
+            if (count === 1) {
+                result += `(${divisor})`;
+            } else {
+                result += `(${divisor}**${count})`;
+            }
+        }
+        
+        divisor++;
+        if (divisor * divisor > n && n > 1) {
+            result += `(${n})`;
+            break;
+        }
+    }
+    
+    return result;
+}
+
+
+
+________________
+
+
+
+
+Задание  6
+
+
+
+____________
+
+
+
+function toWeirdCase(string) {
+    return string.split(' ').map(word => {
+        return word.split('').map((char, index) => {
+            return index % 2 === 0 ? char.toUpperCase() : char.toLowerCase();
+        }).join('');
+    }).join(' ');
+}
+
+
+
+
+__________________
+
+
+Задание 7
+
+
+
+______________________
+
+
+
+function wave(str) {
+    const result = [];
+    
+    for (let i = 0; i < str.length; i++) {
+        if (str[i] !== ' ') {
+            const waveStr = str.slice(0, i) + str[i].toUpperCase() + str.slice(i + 1);
+            result.push(waveStr);
+        }
+    }
+    
+    return result;
+}
+
+
+
+________________________
+
+
+
+
+Задание 8
+
+
+
+
+______________________
+
+
+
+function expandedForm(num) {
+    const numStr = num.toString();
+    const result = [];
+    
+    for (let i = 0; i < numStr.length; i++) {
+        if (numStr[i] !== '0') {
+            const value = numStr[i] + '0'.repeat(numStr.length - i - 1);
+            result.push(value);
+        }
+    }
+    
+    return result.join(' + ');
+}
+
+
+______________________________
+
+
+
+
+Задание 9
+
+
+
+______________________
+
+
+function solution(str) {
+    const result = [];
+    
+    for (let i = 0; i < str.length; i += 2) {
+        const pair = str.slice(i, i + 2);
+        result.push(pair.length === 2 ? pair : pair + '_');
+    }
+    
+    return result;
+}
+
+
+
+
+
+____________________________-
